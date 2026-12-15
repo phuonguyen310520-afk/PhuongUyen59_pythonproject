@@ -9,6 +9,7 @@ cuoiky = [10, 4, 10, 9, 9, 7, 8, 7, 1, 9]
 
 data = {"Tên": ten, "Chuyên cần": chuyencan, "Giữa kỳ": giuaky, "Cuối kỳ": cuoiky}
 df = pd.DataFrame(data)
+df.index = range(1, 11)
 
 df["Tong_ket"] = (0.2 * df["Chuyên cần"] + 0.3 * df["Giữa kỳ"] + 0.5 * df["Cuối kỳ"]).round(2)
 
@@ -27,17 +28,17 @@ df["Xep_loai"] = df["Tong_ket"].apply(xeploai)
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 
 st.subheader("Bảng điểm sinh viên")
-st.dataframe(df, hide_index=True)
+st.dataframe(df)
 
 st.subheader("Thống kê")
 diemtk = df["Tong_ket"]
 st.write("Điểm trung bình của lớp:", round(diemtk.mean(), 2))
 
 st.write("Sinh viên có điểm tổng kết cao nhất:")
-st.dataframe(df[df["Tong_ket"] == diemtk.max()], hide_index=True)
+st.dataframe(df[df["Tong_ket"] == diemtk.max()])
 
 st.write("Sinh viên có điểm tổng kết thấp nhất:")
-st.dataframe(df[df["Tong_ket"] == diemtk.min()], hide_index=True)
+st.dataframe(df[df["Tong_ket"] == diemtk.min()])
 
 st.write("Số sinh viên đạt:", (diemtk >= 5).sum())
 

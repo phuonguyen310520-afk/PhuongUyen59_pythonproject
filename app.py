@@ -1,0 +1,61 @@
+import streamlit as st
+import pandas as pd
+import matplotlib.pyplot as plt
+
+ten = ["Minh", "Hùng", "Uyên", "Thảo", "Hà", "Anh", "Linh", "Lan", "Phúc", "Trang"]
+chuyencan = [6, 7, 10, 10, 9, 8, 8, 5, 10, 9]
+giuaky = [10, 9, 10, 10, 8, 7, 7, 9, 8, 9]
+cuoiky = [10, 4, 10, 9, 9, 7, 8, 7, 1, 9]
+
+data = {"Tên": ten, "Chuyên cần": chuyencan, "Giữa kỳ": giuaky, "Cuối kỳ": cuoiky}
+df = pd.DataFrame(data)
+
+df["Tong_ket"] = (0.2 * df["Chuyên cần"] + 0.3 * df["Giữa kỳ"] + 0.5 * df["Cuối kỳ"]).round(2)
+
+def xeploai(diem):
+    if diem >= 8.5:
+        return "Giỏi"
+    elif diem >= 7:
+        return "Khá"
+    elif diem >= 5:
+        return "Trung bình"
+    else:
+        return "Yếu"
+
+df["Xep_loai"] = df["Tong_ket"].apply(xeploai)
+
+st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
+
+st.subheader("Bảng điểm sinh viên")
+st.dataframe(df, hide_index=True)
+
+st.subheader("Thống kê")
+diemtk = df["Tong_ket"]
+st.write("Điểm trung bình của lớp:", round(diemtk.mean(), 2))
+
+st.write("Sinh viên có điểm tổng kết cao nhất:")
+st.dataframe(df[df["Tong_ket"] == diemtk.max()], hide_index=True)
+
+st.write("Sinh viên có điểm tổng kết thấp nhất:")
+st.dataframe(df[df["Tong_ket"] == diemtk.min()], hide_index=True)
+
+st.write("Số sinh viên đạt:", (diemtk >= 5).sum())
+
+st.subheader("Tra cứu điểm sinh viên")
+chon = st.selectbox("Chọn sinh viên:", df["Tên"])
+sv = df[df["Tên"] == chon].iloc[0]
+st.write("Chuyên cần:", sv["Chuyên cần"])
+st.write("Giữa kỳ:", sv["Giữa kỳ"])
+st.write("Cuối kỳ:", sv["Cuối kỳ"])
+st.write("Điểm tổng kết:", sv["Tong_ket"])
+st.write("Xếp loại:", sv["Xep_loai"])
+
+st.subheader("Biểu đồ điểm tổng kết")
+fig, ax = plt.subplots()
+ax.barh(df["Tên"], df["Tong_ket"])
+ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
+ax.set_xlabel("Điểm tổng kết")
+ax.set_ylabel("Tên sinh viên")
+st.pyplot(fig)
+
+st.caption("Người tạo: Nguyễn Ngọc Phương Uyên - MSSV: 051308001307")

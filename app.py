@@ -7,11 +7,11 @@ chuyencan = [6, 7, 10, 10, 9, 8, 8, 5, 10, 9]
 giuaky = [10, 9, 10, 10, 8, 7, 7, 9, 8, 9]
 cuoiky = [10, 4, 10, 9, 9, 7, 8, 7, 1, 9]
 
-data = {"Tên": ten, "Chuyên cần": chuyencan, "Giữa kỳ": giuaky, "Cuối kỳ": cuoiky}
+data = {"Tên": ten, "Điểm chuyên cần": chuyencan, "Điểm giữa kỳ": giuaky, "Điểm cuối kỳ": cuoiky}
 df = pd.DataFrame(data)
 df.index = range(1, 11)
 
-df["Tong_ket"] = (0.2 * df["Chuyên cần"] + 0.3 * df["Giữa kỳ"] + 0.5 * df["Cuối kỳ"]).round(2)
+df["Tong_ket"] = (0.2 * df["Điểm chuyên cần"] + 0.3 * df["Điểm giữa kỳ"] + 0.5 * df["Điểm cuối kỳ"]).round(2)
 
 def xeploai(diem):
     if diem >= 8.5:

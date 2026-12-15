@@ -7,7 +7,7 @@ chuyencan = [6, 7, 10, 10, 9, 8, 8, 5, 10, 9]
 giuaky = [10, 9, 10, 10, 8, 7, 7, 9, 8, 9]
 cuoiky = [10, 4, 10, 9, 9, 7, 8, 7, 1, 9]
 
-data = {"Tên": ten, "Điểm chuyên cần": chuyencan, "Điểm giữa kỳ": giuaky, "Điểm cuối kỳ": cuoiky}
+data = {"Họ và tên": ten, "Điểm chuyên cần": chuyencan, "Điểm giữa kỳ": giuaky, "Điểm cuối kỳ": cuoiky}
 df = pd.DataFrame(data)
 df.index = range(1, 11)
 
@@ -43,17 +43,17 @@ st.dataframe(df[df["Tong_ket"] == diemtk.min()])
 st.write("Số sinh viên đạt:", (diemtk >= 5).sum())
 
 st.subheader("Tra cứu điểm sinh viên")
-chon = st.selectbox("Chọn sinh viên:", df["Tên"])
-sv = df[df["Tên"] == chon].iloc[0]
-st.write("Chuyên cần:", sv["Chuyên cần"])
-st.write("Giữa kỳ:", sv["Giữa kỳ"])
-st.write("Cuối kỳ:", sv["Cuối kỳ"])
+chon = st.selectbox("Chọn sinh viên:", df["Họ và tên"])
+sv = df[df["Họ và tên"] == chon].iloc[0]
+st.write("Điểm chuyên cần:", sv["Điểm chuyên cần"])
+st.write("Điểm giữa kỳ:", sv["Điểm giữa kỳ"])
+st.write("Điểm cuối kỳ:", sv["Điểm cuối kỳ"])
 st.write("Điểm tổng kết:", sv["Tong_ket"])
 st.write("Xếp loại:", sv["Xep_loai"])
 
 st.subheader("Biểu đồ điểm tổng kết")
 fig, ax = plt.subplots()
-ax.barh(df["Tên"], df["Tong_ket"])
+ax.barh(df["Họ và tên"], df["Tong_ket"])
 ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
 ax.set_xlabel("Điểm tổng kết")
 ax.set_ylabel("Tên sinh viên")

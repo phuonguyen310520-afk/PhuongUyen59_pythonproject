@@ -2,7 +2,8 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-ten = ["Minh", "Hùng", "Uyên", "Thảo", "Hà", "Anh", "Linh", "Lan", "Phúc", "Trang"]
+ten = ["Trần Quang Minh", "Nguyễn Huỳnh Mạnh Hùng", "Nguyễn Ngọc Phương Uyên", "Nhan Phúc Vinh", "Nguyễn Thị Hà",
+       "Hà Anh Tuấn", "Võ Hai Khang", "Huỳnh Lan Ngọc", "Võ Trường Giang", "Nguyễn Hoàng Long"]
 chuyencan = [6, 7, 10, 10, 9, 8, 8, 5, 10, 9]
 giuaky = [10, 9, 10, 10, 8, 7, 7, 9, 8, 9]
 cuoiky = [10, 4, 10, 9, 9, 7, 8, 7, 1, 9]
@@ -52,11 +53,12 @@ st.write("Điểm tổng kết:", sv["Tong_ket"])
 st.write("Xếp loại:", sv["Xep_loai"])
 
 st.subheader("Biểu đồ điểm tổng kết")
-fig, ax = plt.subplots()
+fig, ax = plt.subplots(figsize=(8, 5))
 ax.barh(df["Họ và tên"], df["Tong_ket"])
 ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
 ax.set_xlabel("Điểm tổng kết")
 ax.set_ylabel("Tên sinh viên")
+fig.tight_layout()
 st.pyplot(fig)
 
 st.caption("Người tạo: Nguyễn Ngọc Phương Uyên - MSSV: 051308001307")
